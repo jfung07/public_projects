@@ -1,0 +1,72 @@
+---
+title: "Family Food Insecurity and Children's Diet Quality"
+---
+
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: black;
+  padding: 8px 12px;
+  border: 1px solid black;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+## Introduction
+A Women, Infants, and Children(WIC) Program researcher wanted to know how a family's characteristics relate to their toddler's diet quality.  The data the domain expert provided includes each child's healthy eating score and family attributes such as WIC program participation and poverty level.  The client's main interest factors were food insecurity level and duration, and feeding practice. 
+
+
+## Process
+
+### Consulting
+A domain expert from the WIC project emailed the consulting program at Cal Poly, San Luis Obispo with questions and a data set.  A group and I formulated questions, sent the client a proposed meeting agenda, then met with the client to clarify her project and how we could best assist her.  After the meeting, we collaborated on statistical analysis, a memorandum, and slides to present the expert in a follow-up meeting.  We then met with the client to explain the key findings and answer his lingering questions.
+
+
+### Data Collection
+The dataset included WIC participants' voluntary survey data from telephone interviews and measurements taken at clinics.
+
+
+### Analysis
+To answer the researcher's first question, we recommended a chi-square test for independence.  We then performed a multinomial logistic regression to investigate how food insecurity relates to diet quality.  After, we added various covariate combinations to find a model that explains the most variation in diet quality.
+
+
+## Outcomes
+1) A family's food security did not appear to have a significant relationship with the child's diet quality.  
+
+2) The cumulative effects of food insecurity duration had a significant relationship with diet quality.
+
+3) Some significant relationships with diet quality and food insecurity occurred with WIC participation duration, ethnicity, and age.
+
+4) Parent pressuring and restriction habits did not have a significant association with child diet quality.
+
+
+## Resources
+<a href="pdfs/03_J_P2_Agenda.pdf" class="btn">Agenda</a>
+
+<a href = "data/itfps466_Codebook.xlsx" class="btn">Codebook</a>
+
+<a href="pdfs/03_J_P2_Memo.pdf" class="btn">Memorandum</a>
+
+<a href="pdfs/03_J_P2_Slides .pdf" class="btn">Presentation Slides</a>
+
+Dataset is unavailable due to privacy reasons.
+
+
+
+
+
+
+

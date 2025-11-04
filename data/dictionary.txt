@@ -1,0 +1,25 @@
+| **Variable Group**       | **Variable(s)**                                                                                      | **Description**                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **Geographic Info**      | `State_Name`, `State_Postal`, `STATE`, `ST_ABBR`, `CountyFIPS`, `FIPS`, `COUNTY`, `LOCATION`         | State and county identifiers (names, abbreviations, FIPS codes)             |
+| **Population**           | `E_TOTPOP`                                                                                           | Estimated total population                                                  |
+| **Poverty Measures**     | `Poverty`, `Poverty_Lower`, `Poverty_Upper`, `Poverty_Pct`, `Poverty_Pct_Lower`, `Poverty_Pct_Upper` | Total people in poverty and percentage, with confidence intervals           |
+|                          | `Poverty_0_17`, `Poverty_0_17_Lower`, `Poverty_0_17_Upper`                                           | Children (0–17) in poverty and their confidence bounds                      |
+|                          | `Poverty_Pct_0_17`, `Poverty_Pct_0_17_Lower`, `Poverty_Pct_0_17_Upper`                               | Percent of children in poverty                                              |
+|                          | `Poverty_5_17_Families`, `Poverty_5_17_Families_Lower`, `Poverty_5_17_Families_Upper`                | Families with children (5–17) in poverty                                    |
+| **Income**               | `Median_Household_Income`, `Median_HH_Income_Lower`, `Median_HH_Income_Upper`                        | Median household income and confidence interval bounds                      |
+| **Social Vulnerability** | `Socioeconomic`, `Household_Comp_Disability`, `Minority_Language`, `Housing_Type_Transportation`     | Sub-indices of the CDC Social Vulnerability Index (SVI)                     |
+|                          | `Overall_SVI_Index`                                                                                  | Composite index (0 = least vulnerable, 1 = most vulnerable)                 |
+| **Employment**           | `Labor_Force`, `Employed`, `Unemployed`, `Unemployment_Rate`                                         | Labor market participation and unemployment metrics                         |
+|                          | `Employment_Rate_Men`, `Not_in_LF_Men`, `Men_Not_LF_25_54`                                           | Employment and non-participation for men                                    |
+|                          | `Employment_Rate_Women`, `Not_in_LF_Women`, `Not_in_LF_25P`                                          | Same as above for women                                                     |
+|                          | `Sex_Ratio`                                                                                          | Ratio of men to women in the population                                     |
+| **Dropouts (Education)** | `Dropouts_All`, `Dropouts_White`, `Dropouts_Black`, `Dropouts_Hispanic`, `Dropouts_Other`            | High school dropout counts by race/ethnicity                                |
+|                          | `Dropouts_Men`, `Dropouts_Women`                                                                     | High school dropout counts by gender                                        |
+| **Internet Access**      | `Internet_Access`, `High_Speed_Internet`                                                             | % of households with any or high-speed internet                             |
+| **Occupations**          | `Occup_Group_0` to `Occup_Group_6`                                                                   | Employment by occupation type (e.g., management, service, production, etc.) |
+|                          | `Occup_Group_*_Men`, `Occup_Group_*_Women`                                                           | Occupational breakdowns by gender                                           |
+
+Specifics
+svi identifies communities that need support before, during, and after disasters(high -> BAD)
+- SVI includes socioeconomic status, household composition and isability, minority status and language, and housing type and transportation
+ 

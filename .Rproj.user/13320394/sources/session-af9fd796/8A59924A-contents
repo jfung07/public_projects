@@ -1,0 +1,62 @@
+---
+title: "CEC Wastewater Treatment Project"
+---
+
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: black;
+  padding: 8px 12px;
+  border: 1px solid black;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+## Introduction
+A chemical engineering and construction(CEC) project requested consultation on a total ammonia nitrogen(TAN) removal project in ponds.  The client brought data including average TAN removal per day and pond characteristics.  The domain expert wanted to know understand the relationships between TAN removal and the pond characteristics.  Further, she wanted my group and I to investigate her experiment's possible shortcomings such as autocorrelation.
+
+
+## Process
+
+### Consulting
+A domain expert from the CEC wastewater project emailed the consulting program at Cal Poly, San Luis Obispo with questions and a data set.  A group and I formulated questions then met with the client to clarify her project and how we could best assist her.  After the meeting we collaborated on statistical analysis, a memorandum, and slides to present the expert in a follow-up meeting.  We then met with the client to explain the key findings and answer her lingering questions.
+
+### Data Collection
+The CEC project used systematic sampling to measure the ponds' average total ammonia nitrogen(TAN)  removal and average volatile suspended solids(VSS) over a three day period.  The data also records the ponds' average minimum daily dissolved oxygen(DO) from the mean of hourly measurements.  The researchers split the data into two groups based on their average hydraulic residence time(HRT)(4 or 8 days) and recorded the date.  
+
+
+### Analysis
+My group and I proposed a multiple linear regression model that models average TAN removal on time of year, VSS, HRT, and DO to observe factor relationships and their directions from the first three research questions.  We then conducted a Durbin-Watson test and calculated the explanatory variables' variance inflation factors to answer the last two research questions.
+
+
+## Outcomes
+1) After accounting for all other variables, HRT had a statistically significant effect on average TAN removal, where the 8 day group averaged 0.578mg/L/day less TAN removal than the 4 day group.  
+
+2) There was no evidence of multicollinearity and autocorrelation.
+
+
+## Resources
+<a href = "data/STAT 466 Spring 2023 Project 1 DE Data File.xlsx" class="btn">Dataset</a>
+
+<a href="pdfs/Project 1 Memo.pdf" class="btn">Memorandum</a>
+
+
+
+
+
+
+
+

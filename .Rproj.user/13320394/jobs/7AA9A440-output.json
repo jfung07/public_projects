@@ -1,0 +1,8 @@
+[1,"==> quarto preview projects.qmd --to html --no-watch-inputs --no-browse\n\n"]
+[1,"pandoc \n  to: html\n  output-file: projects.html\n  standalone: true\n  title-prefix: Julia Fung's Portfolio\n  section-divs: true\n  html-math-method: mathjax\n  wrap: none\n  default-image-extension: png\n  css:\n    - styles.css\n  toc: true\n  variables: {}\n  \nmetadata\n  document-css: false\n  link-citations: true\n  date-format: long\n  lang: en\n  editor: visual\n  theme:\n    - cosmo\n    - brand\n  title: Projects\n  \n"]
+[1,"Output created: _site\\projects.html\n\n"]
+[1,"Terminating existing preview server....DONE\n\nPreparing to preview\n"]
+[1,"\nWatching files for changes\nBrowse at http://localhost:3993/projects.html\n"]
+[1,"GET: /projects.html\n"]
+[1,"GET: /proof_methods_resources.html\n"]
+[1,"GET: /\n"]

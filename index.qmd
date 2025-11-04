@@ -1,0 +1,78 @@
+---
+title: "About"
+format: html
+---
+
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: grey;
+  padding: 8px 12px;
+  border: 1px solid grey;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+
+![Julia Fung](portrait.jpg){width=250px}
+
+<div style="text-align: center;">
+
+<a href="https://www.linkedin.com/in/julia-fung-512b531ab/" class="btn">LinkedIn</a>
+<a href="#" class="btn" style="margin-left: 10px; display: inline-block; padding: 8px 15px; text-decoration: none; cursor: pointer;" onclick="alert('juliafung07@gmail.com'); return false;">Email</a>
+<a href="pdfs/Resume.pdf" target="_blank" class="btn" style="margin-left: 10px;">Resume</a>
+
+</div>
+
+Julia is a second year graduate student at UCLA studying applied statistics and data science.  She received her undergraduate degrees in Applied Mathematics and Statistics at California Polytechnic State University, San Luis Obispo.
+
+Using her foundations in mathematics and statistics, she derives unique solutions to various problems through visualizations and modeling.  She is currently working on a sports analytics thesis and looking for data analyst or consulting opportunities to learn new skills and bring a new perspective to an organization.
+
+## Education
+
+**University of California, Los Angeles**  
+Sept 2024 – June 2026 (expected)  
+Master of [Applied Statistics and Data Science](https://master.stat.ucla.edu/)
+
+
+**California Polytechnic State University, San Luis Obispo**  
+Sept 2019 – June 2023  
+Bachelor of [Applied Mathematics](https://flowcharts.calpoly.edu/downloads/curric/21-22.Mathematics.pdf) and [Statistics](https://flowcharts.calpoly.edu/downloads/curric/21-22.Statistics.pdf)
+
+## Experience
+
+**Instructional Student Assistant([ISA](https://mate.calpoly.edu/instructional-student-assistant-isa-materials-department))**  
+Sept 2021 - March 2023  
+California Polytechnic State University, San Luis Obispo Math Department 
+
+## Leadership
+
+**COSAM Connections [Mentor](https://www.mentorcollective.org/)**  
+Jan 2021 - Dec 2022  
+California Polytechnic State University, San Luis Obispo Math Department
+
+**Intramural Sports [Official](https://www.asi.calpoly.edu/get-active/intramural-sports/#sts=Become%20an%20Official)**  
+Oct 2021 - June 2023  
+California Polytechnic State University, San Luis Obispo ASI
+
+**Volunteer**  
+Aug 2014 - Present  
+Arleta High School  
+
+
+
+
+

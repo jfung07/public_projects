@@ -1,0 +1,415 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "About",
+    "section": "",
+    "text": "Julia Fung\nJulia is a second year graduate student at UCLA studying applied statistics and data science. She received her undergraduate degrees in Applied Mathematics and Statistics at California Polytechnic State University, San Luis Obispo.\nUsing her foundations in mathematics and statistics, she derives unique solutions to various problems through visualizations and modeling. She is currently working on a sports analytics thesis and looking for data analyst or consulting opportunities to learn new skills and bring a new perspective to an organization."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites.\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "About",
+    "section": "Education",
+    "text": "Education\nUniversity of California, Los Angeles\nSept 2024 – June 2026 (expected)\nMaster of Applied Statistics and Data Science\nCalifornia Polytechnic State University, San Luis Obispo\nSept 2019 – June 2023\nBachelor of Applied Mathematics and Statistics"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "About",
+    "section": "Experience",
+    "text": "Experience\nInstructional Student Assistant(ISA)\nSept 2021 - March 2023\nCalifornia Polytechnic State University, San Luis Obispo Math Department"
+  },
+  {
+    "objectID": "index.html#leadership",
+    "href": "index.html#leadership",
+    "title": "About",
+    "section": "Leadership",
+    "text": "Leadership\nCOSAM Connections Mentor\nJan 2021 - Dec 2022\nCalifornia Polytechnic State University, San Luis Obispo Math Department\nIntramural Sports Official\nOct 2021 - June 2023\nCalifornia Polytechnic State University, San Luis Obispo ASI\nVolunteer\nAug 2014 - Present\nArleta High School"
+  },
+  {
+    "objectID": "coursework.html",
+    "href": "coursework.html",
+    "title": "Coursework",
+    "section": "",
+    "text": "Class\nDescription\nInstitution\nTerm\n\n\n\n\nLinear Algebra 1\nMATH206\nCal Poly\nFall 2020"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "September 2021 - March 2023\nThe project contains resources such as dictionaries and examples that students could refer to while taking MATH248 at Cal Poly, San Luis Obispo.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#methods-of-proof-resources2021-2023",
+    "href": "projects.html#methods-of-proof-resources2021-2023",
+    "title": "Projects",
+    "section": "",
+    "text": "Resources such as dictionaries and examples that students could refer to while taking MATH248 at Cal Poly, San Luis Obispo.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#consulting-project-1",
+    "href": "projects.html#consulting-project-1",
+    "title": "Projects",
+    "section": "(Consulting Project 1)",
+    "text": "(Consulting Project 1)"
+  },
+  {
+    "objectID": "projects.html#consulting-project-2",
+    "href": "projects.html#consulting-project-2",
+    "title": "Projects",
+    "section": "(Consulting Project 2)",
+    "text": "(Consulting Project 2)"
+  },
+  {
+    "objectID": "projects.html#consulting-project-3",
+    "href": "projects.html#consulting-project-3",
+    "title": "Projects",
+    "section": "(Consulting Project 3)",
+    "text": "(Consulting Project 3)"
+  },
+  {
+    "objectID": "projects.html#stats404-project",
+    "href": "projects.html#stats404-project",
+    "title": "Projects",
+    "section": "(Stats404 Project)",
+    "text": "(Stats404 Project)"
+  },
+  {
+    "objectID": "projects.html#stats405-project",
+    "href": "projects.html#stats405-project",
+    "title": "Projects",
+    "section": "(Stats405 Project)",
+    "text": "(Stats405 Project)"
+  },
+  {
+    "objectID": "proof_methods_resources.html",
+    "href": "proof_methods_resources.html",
+    "title": "Methods of Proof Resources",
+    "section": "",
+    "text": "Working as the instructional teaching assistant for the Methods of Proofs class(MATH248) at Cal Poly, San Luis Obispo, I created resources for the students to ensure understanding and provide easy to follow examples. To create the resources, I consulted with professors and students to determine the most universal resources for a general methods of proofs course."
+  },
+  {
+    "objectID": "proof_methods_resources.html#introduction",
+    "href": "proof_methods_resources.html#introduction",
+    "title": "Methods of Proof Resources",
+    "section": "",
+    "text": "Working as the instructional teaching assistant for the Methods of Proofs class(MATH248) at Cal Poly, San Luis Obispo, I created resources for the students to ensure understanding and provide easy to follow examples. To create the resources, I consulted with professors and students to determine the most universal resources for a general methods of proofs course."
+  },
+  {
+    "objectID": "proof_methods_resources.html#dictionary",
+    "href": "proof_methods_resources.html#dictionary",
+    "title": "Methods of Proof Resources",
+    "section": "Dictionary",
+    "text": "Dictionary\nThe methods of proofs course included many symbols and proof types, so I compiled a “dictionary” for students to use. The dictionary defines the symbols that students learn during the course with examples. The dictionary then highlights my proof tips and advice from my methods of proofs professor. The folowing pages highlight commonly used proof methods with when people usually use them and a skeleton of how to use the proof.\nDictionary"
+  },
+  {
+    "objectID": "proof_methods_resources.html#worksheets",
+    "href": "proof_methods_resources.html#worksheets",
+    "title": "Methods of Proof Resources",
+    "section": "Worksheets",
+    "text": "Worksheets\nTwice a week per quarter, I created a worksheet including important definitions and theorems discussed in the lectures or a practice exam. During workshop sessions, students and I would collaborate on solutions that I posted for them to reference.\nWorksheets"
+  },
+  {
+    "objectID": "worksheets.html",
+    "href": "worksheets.html",
+    "title": "Methods of Proofs Worksheets",
+    "section": "",
+    "text": "Day 1 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-1",
+    "href": "worksheets.html#week-1",
+    "title": "Methods of Proofs Worksheets",
+    "section": "",
+    "text": "Day 1 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-2",
+    "href": "worksheets.html#week-2",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 2",
+    "text": "Week 2\nDay 1 Worksheet\nDay 2 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-3",
+    "href": "worksheets.html#week-3",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 3",
+    "text": "Week 3\nDay 1 Worksheet\nDay 2 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-4",
+    "href": "worksheets.html#week-4",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 4",
+    "text": "Week 4\nDay 1 Worksheet\nDay 2 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-5",
+    "href": "worksheets.html#week-5",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 5",
+    "text": "Week 5\nDay 1 Worksheet\nDay 2 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-6",
+    "href": "worksheets.html#week-6",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 6",
+    "text": "Week 6\nPractice Midterm1\nPractice Midterm2"
+  },
+  {
+    "objectID": "worksheets.html#week-7",
+    "href": "worksheets.html#week-7",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 7",
+    "text": "Week 7\nDay 1 Worksheet\nDay 2 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-8",
+    "href": "worksheets.html#week-8",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 8",
+    "text": "Week 8\nDay 1 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-9",
+    "href": "worksheets.html#week-9",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 9",
+    "text": "Week 9\nDay 1 Worksheet\nDay 2 Worksheet"
+  },
+  {
+    "objectID": "worksheets.html#week-10",
+    "href": "worksheets.html#week-10",
+    "title": "Methods of Proofs Worksheets",
+    "section": "Week 10",
+    "text": "Week 10\nDay 1 Worksheet\nPractice Final"
+  },
+  {
+    "objectID": "proof_methods_resources.html#portforlio",
+    "href": "proof_methods_resources.html#portforlio",
+    "title": "Methods of Proof Resources",
+    "section": "Portforlio",
+    "text": "Portforlio\nWhen I took the MATH248 class at Cal Poly my classmate and I created a portfolio. Each page started with important axioms, definitions, and theorems from the unit. We then wrote proofs and what we learned from them for further work. The pages concluded with reflections from each lesson to take to the next. Providing the portfolio to other students taking the class showed them lessons and key takeaways that a professor might not include in a lesson.\nPortfolio"
+  },
+  {
+    "objectID": "projects.html#methods-of-proof-resources",
+    "href": "projects.html#methods-of-proof-resources",
+    "title": "Projects",
+    "section": "",
+    "text": "September 2021 - March 2023\nThe project contains resources such as dictionaries and examples that students could refer to while taking MATH248 at Cal Poly, San Luis Obispo.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#cec-wastewater-treatment-project",
+    "href": "projects.html#cec-wastewater-treatment-project",
+    "title": "Projects",
+    "section": "CEC Wastewater Treatment Project",
+    "text": "CEC Wastewater Treatment Project\nApril 2023\nThe project provided analysis for a chemical engineering and construction(CEC) wastewater treatment project through group consultations regarding total ammonia nitrogen(TAN) removal in ponds.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#family-food-insecurity-and-childrens-diet-quality",
+    "href": "projects.html#family-food-insecurity-and-childrens-diet-quality",
+    "title": "Projects",
+    "section": "Family Food Insecurity and Children’s Diet Quality",
+    "text": "Family Food Insecurity and Children’s Diet Quality\nMay 2023\nThe project investigated associations between a family’s characteristics and their toddler’s feeding practices through group consultations with WIC.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#ergonomics-experiment-recommendations",
+    "href": "projects.html#ergonomics-experiment-recommendations",
+    "title": "Projects",
+    "section": "Ergonomics Experiment Recommendations",
+    "text": "Ergonomics Experiment Recommendations\nJune 2023\nThe project provided a Cal Poly, San Luis Obispo professor with teaching recommendations and a statistical analysis example through consultations.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#dropout-rate-and-environment-project",
+    "href": "projects.html#dropout-rate-and-environment-project",
+    "title": "Projects",
+    "section": "Dropout Rate and Environment Project",
+    "text": "Dropout Rate and Environment Project\nMay 2025\nThe project modeled dropout rate on county environment characteristics to observe relationships and recommend city changes that increase school retention.\nProject Details"
+  },
+  {
+    "objectID": "projects.html#wallstreetbets-prediction-accuracy",
+    "href": "projects.html#wallstreetbets-prediction-accuracy",
+    "title": "Projects",
+    "section": "WallStreetBets Prediction Accuracy",
+    "text": "WallStreetBets Prediction Accuracy\nProject Details"
+  },
+  {
+    "objectID": "projects.html#wallstreetbets-prediction",
+    "href": "projects.html#wallstreetbets-prediction",
+    "title": "Projects",
+    "section": "WallStreetBets Prediction",
+    "text": "WallStreetBets Prediction\nMay 2025\nThe project used scraped data from the WallStreetBets Reddit forum to see how well the users predict the stock market.\nProject Details"
+  },
+  {
+    "objectID": "wastewater.html",
+    "href": "wastewater.html",
+    "title": "CEC Wastewater Treatment Project",
+    "section": "",
+    "text": "A chemical engineering and construction(CEC) project requested consultation on a total ammonia nitrogen(TAN) removal project in ponds. The client brought data including average TAN removal per day and pond characteristics. The domain expert wanted to know understand the relationships between TAN removal and the pond characteristics. Further, she wanted my group and I to investigate her experiment’s possible shortcomings such as autocorrelation."
+  },
+  {
+    "objectID": "wastewater.html#introduction",
+    "href": "wastewater.html#introduction",
+    "title": "CEC Wastewater Treatment Project",
+    "section": "",
+    "text": "A chemical engineering and construction(CEC) project requested consultation on a total ammonia nitrogen(TAN) removal project in ponds. The client brought data including average TAN removal per day and pond characteristics. The domain expert wanted to know understand the relationships between TAN removal and the pond characteristics. Further, she wanted my group and I to investigate her experiment’s possible shortcomings such as autocorrelation."
+  },
+  {
+    "objectID": "wastewater.html#process",
+    "href": "wastewater.html#process",
+    "title": "CEC Wastewater Treatment Project",
+    "section": "Process",
+    "text": "Process\n\nConsulting\nA domain expert from the CEC wastewater project emailed the consulting program at Cal Poly, San Luis Obispo with questions and a data set. A group and I formulated questions then met with the client to clarify her project and how we could best assist her. After the meeting we collaborated on statistical analysis, a memorandum, and slides to present the expert in a follow-up meeting. We then met with the client to explain the key findings and answer her lingering questions.\n\n\nData Collection\nThe CEC project used systematic sampling to measure the ponds’ average total ammonia nitrogen(TAN) removal and average volatile suspended solids(VSS) over a three day period. The data also records the ponds’ average minimum daily dissolved oxygen(DO) from the mean of hourly measurements. The researchers split the data into two groups based on their average hydraulic residence time(HRT)(4 or 8 days) and recorded the date.\n\n\nAnalysis\nMy group and I proposed a multiple linear regression model that models average TAN removal on time of year, VSS, HRT, and DO to observe factor relationships and their directions from the first three research questions. We then conducted a Durbin-Watson test and calculated the explanatory variables’ variance inflation factors to answer the last two research questions."
+  },
+  {
+    "objectID": "wastewater.html#resources",
+    "href": "wastewater.html#resources",
+    "title": "CEC Wastewater Treatment Project",
+    "section": "Resources",
+    "text": "Resources\nDataset\nMemorandum"
+  },
+  {
+    "objectID": "insecurity.html",
+    "href": "insecurity.html",
+    "title": "Family Food Insecurity and Children’s Diet Quality",
+    "section": "",
+    "text": "A Women, Infants, and Children(WIC) Program researcher wanted to know how a family’s characteristics relate to their toddler’s diet quality. The data the domain expert provided includes each child’s healthy eating score and family attributes such as WIC program participation and poverty level. The client’s main interest factors were food insecurity level and duration, and feeding practice."
+  },
+  {
+    "objectID": "insecurity.html#introduction",
+    "href": "insecurity.html#introduction",
+    "title": "Family Food Insecurity and Children’s Diet Quality",
+    "section": "",
+    "text": "A Women, Infants, and Children(WIC) Program researcher wanted to know how a family’s characteristics relate to their toddler’s diet quality. The data the domain expert provided includes each child’s healthy eating score and family attributes such as WIC program participation and poverty level. The client’s main interest factors were food insecurity level and duration, and feeding practice."
+  },
+  {
+    "objectID": "insecurity.html#process",
+    "href": "insecurity.html#process",
+    "title": "Family Food Insecurity and Children’s Diet Quality",
+    "section": "Process",
+    "text": "Process\n\nConsulting\nA domain expert from the WIC project emailed the consulting program at Cal Poly, San Luis Obispo with questions and a data set. A group and I formulated questions, sent the client a proposed meeting agenda, then met with the client to clarify her project and how we could best assist her. After the meeting, we collaborated on statistical analysis, a memorandum, and slides to present the expert in a follow-up meeting. We then met with the client to explain the key findings and answer his lingering questions.\n\n\nData Collection\nThe dataset included WIC participants’ voluntary survey data from telephone interviews and measurements taken at clinics.\n\n\nAnalysis\nTo answer the researcher’s first question, we recommended a chi-square test for independence. We then performed a multinomial logistic regression to investigate how food insecurity relates to diet quality. After, we added various covariate combinations to find a model that explains the most variation in diet quality."
+  },
+  {
+    "objectID": "insecurity.html#outcomes",
+    "href": "insecurity.html#outcomes",
+    "title": "Family Food Insecurity and Children’s Diet Quality",
+    "section": "Outcomes",
+    "text": "Outcomes\n\nA family’s food security did not appear to have a significant relationship with the child’s diet quality.\nThe cumulative effects of food insecurity duration had a significant relationship with diet quality.\nSome significant relationships with diet quality and food insecurity occurred with WIC participation duration, ethnicity, and age.\nParent pressuring and restriction habits did not have a significant association with child diet quality."
+  },
+  {
+    "objectID": "insecurity.html#resources",
+    "href": "insecurity.html#resources",
+    "title": "Family Food Insecurity and Children’s Diet Quality",
+    "section": "Resources",
+    "text": "Resources\nAgenda\nCodebook\nMemorandum\nPresentation Slides\nDataset is unavailable due to privacy reasons."
+  },
+  {
+    "objectID": "wastewater.html#outcomes",
+    "href": "wastewater.html#outcomes",
+    "title": "CEC Wastewater Treatment Project",
+    "section": "Outcomes",
+    "text": "Outcomes\n\nAfter accounting for all other variables, HRT had a statistically significant effect on average TAN removal, where the 8 day group averaged 0.578mg/L/day less TAN removal than the 4 day group.\nThere was no evidence of multicollinearity and autocorrelation."
+  },
+  {
+    "objectID": "ergonomics.html",
+    "href": "ergonomics.html",
+    "title": "Ergonomics Experiment Recommendations",
+    "section": "",
+    "text": "An industrial and manufacturing engineering(IME) professor at Cal Poly, San Luis Obispo had an ergonomics experiment’s data and wanted to know how the subject, environmental, and task variables affected the participant’s time to unscrew a bolt. Additionally, the professor wanted recommendations on how to optimize the experiment in future trials."
+  },
+  {
+    "objectID": "ergonomics.html#introduction",
+    "href": "ergonomics.html#introduction",
+    "title": "Ergonomics Experiment Recommendations",
+    "section": "",
+    "text": "An industrial and manufacturing engineering(IME) professor at Cal Poly, San Luis Obispo had an ergonomics experiment’s data and wanted to know how the subject, environmental, and task variables affected the participant’s time to unscrew a bolt. Additionally, the professor wanted recommendations on how to optimize the experiment in future trials."
+  },
+  {
+    "objectID": "ergonomics.html#process",
+    "href": "ergonomics.html#process",
+    "title": "Ergonomics Experiment Recommendations",
+    "section": "Process",
+    "text": "Process\n\nConsulting\nThe professor emailed Cal Poly San Luis Obispo’s consulting program with questions and a data set. A group and I formulated questions, sent the client a proposed meeting agenda, and met with the professor to clarify her data set and requests. After the meeting, I cleaned the data and wrote an example analysis a beginning statistics student could follow and provided experiment recommendations in a short memorandum for the professor.\n\n\nData Colection\nThe professor gathered students they saw and randomly assigned the students to one of eight treatment groups. Each student unscrewed a bolt inward or outward, with either their dominant or non-dominant hand, and with or without music as a distraction. The professor recorded the time each student needed to unscrew the bolt.\n\n\nAnalysis\nI ran a multiple linear regression model on the log-transformed time variable with confidence intervals for model estimates. After the initial model, I investigated Tukey HSD pairwise comparisons on the different treatment groups."
+  },
+  {
+    "objectID": "ergonomics.html#outcome",
+    "href": "ergonomics.html#outcome",
+    "title": "Ergonomics Experiment Recommendations",
+    "section": "Outcome",
+    "text": "Outcome\n\nThe best condition for a student to unscrew a bolt is when the participant uses his or her dominant hand flexed inward.\nDistraction was not a significant effect on performance time.\nRecommended the professor to have each participant unscrew the bolt in each condition rather than one and randomly sample students if possible."
+  },
+  {
+    "objectID": "ergonomics.html#resources",
+    "href": "ergonomics.html#resources",
+    "title": "Ergonomics Experiment Recommendations",
+    "section": "Resources",
+    "text": "Resources\nMeeting Preparation\nAgenda\nAnalysis Process\nMemorandum\nDataset\n R Script \nJMP File"
+  },
+  {
+    "objectID": "dropout.html",
+    "href": "dropout.html",
+    "title": "Dropout Rate and Environment Project",
+    "section": "",
+    "text": "The California Learning Resource Network describes dropping out as a cycle, where a student faces challenges social, economic, academic or a mix, so they drop out of school. After the student drops out, the student has fewer options with lower salary caps leading to increased poverty risk. If these students decide to have families, The Heritage found that children with parents who dropped out are 200% more at risk to not finish high school. To reduce contributions to the loop, I analyzed Lincoln Groves et al.’s dataset about environmental variables and county drop out rates."
+  },
+  {
+    "objectID": "dropout.html#introduction",
+    "href": "dropout.html#introduction",
+    "title": "Dropout Rate and Environment Project",
+    "section": "",
+    "text": "The California Learning Resource Network describes dropping out as a cycle, where a student faces challenges social, economic, academic or a mix, so they drop out of school. After the student drops out, the student has fewer options with lower salary caps leading to increased poverty risk. If these students decide to have families, The Heritage found that children with parents who dropped out are 200% more at risk to not finish high school. To reduce contributions to the loop, I analyzed Lincoln Groves et al.’s dataset about environmental variables and county drop out rates."
+  },
+  {
+    "objectID": "dropout.html#data-cleaning",
+    "href": "dropout.html#data-cleaning",
+    "title": "Dropout Rate and Environment Project",
+    "section": "Data Cleaning",
+    "text": "Data Cleaning\nThe dataset includes 74 variables, but after combing through past research I chose poverty percentage, median household income, population, social vulnerability index(SVI), unemployment rate(male and female), gender ratio, internet access, high speed internet access, and state. I transformed the skewed variables and removed the variables that had lower correlation with dropout rate and high correlation with another variable."
+  },
+  {
+    "objectID": "dropout.html#analysis",
+    "href": "dropout.html#analysis",
+    "title": "Dropout Rate and Environment Project",
+    "section": "Analysis",
+    "text": "Analysis\nI created five different models to see what best described a county’s dropout rate. The linear model explained 14.6% of drop out rate variation. The forward and backward propagation models explained 14.2% of variation, and the random forest model explained 65.08% of variation. The generalized additive model saw some error reduction after adding four variables with residuals withing 0.15%. 10-fold cross validation showed that the models were fairly robust as the root mean squared errors accros the models were less that 0.08%."
+  },
+  {
+    "objectID": "dropout.html#outcome",
+    "href": "dropout.html#outcome",
+    "title": "Dropout Rate and Environment Project",
+    "section": "Outcome",
+    "text": "Outcome\nA random forest model that internet access, high speed internet access, gender ratio, male employment rate, and region best describes drop out rates explaining about 65% of drop out rate variation. Further research might include more demographic information and investigate post-pandemic drop out rates."
+  },
+  {
+    "objectID": "dropout.html#resources",
+    "href": "dropout.html#resources",
+    "title": "Dropout Rate and Environment Project",
+    "section": "Resources",
+    "text": "Resources\nPresentation\nDataset\nR code\nC Kernel Density Function\nC Kernel Regression Function"
+  },
+  {
+    "objectID": "wallstreetbets.html#process",
+    "href": "wallstreetbets.html#process",
+    "title": "WallStreetBets Prediction Accuracy",
+    "section": "Process",
+    "text": "Process\n\nData Collection\n\n\nAnalysis"
+  },
+  {
+    "objectID": "wallstreetbets.html#outcome",
+    "href": "wallstreetbets.html#outcome",
+    "title": "WallStreetBets Prediction Accuracy",
+    "section": "Outcome",
+    "text": "Outcome"
+  }
+]

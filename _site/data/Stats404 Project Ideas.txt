@@ -1,0 +1,1429 @@
+---
+title: "Stats404 Project Ideas"
+author: "Julia Fung"
+format: html
+editor: visual
+---
+
+Packages
+```{r}
+library(tidyverse)
+library(MASS)
+library(randomForest)
+library(PerformanceAnalytics)
+library(car)
+library(corrplot)
+library(lmtest)
+library(nnet)
+library(caret)
+library(gplm)
+library(np)
+library(xtable)
+library(mgcv)
+```
+
+
+```{r}
+df_unclean <- read.csv("Vulnerable_Populations_DataSet.csv")
+head(df_unclean, 10)
+
+df <- df_unclean |>
+  dplyr::select(ST_ABBR, COUNTY, Poverty_Pct, Median_Household_Income, E_TOTPOP, Overall_SVI_Index, Unemployment_Rate, Employment_Rate_Men, Employment_Rate_Women, Sex_Ratio, Dropouts_All, Internet_Access, High_Speed_Internet)
+
+df[!apply(is.finite(as.matrix(df[, -which(names(df) %in% c("ST_ABBR", "COUNTY"))])), 1, all), ]
+
+df <- df[-1809,] # remove incomplete cases
+
+df <- df |>
+  mutate(ln_med_income = log(Median_Household_Income),
+         ln_pop = log(E_TOTPOP),
+         ln_unempl = log(Unemployment_Rate))
+
+df<- df |>
+  mutate(region = as.factor(# northeast
+                    ifelse(ST_ABBR %in% c("ME",
+                                          "NH",
+                                          "MA",
+                                          "VT",
+                                          "NY",
+                                          "PA",
+                                          "NJ",
+                                          "CT",
+                                          "RI"),
+                           "Northeast",
+                    # midwest
+                    ifelse(ST_ABBR %in% c("ND",
+                                          "SD", 
+                                          "NE",
+                                          "KS",
+                                          "MN",
+                                          "IA",
+                                          "MO",
+                                          "WI",
+                                          "IL",
+                                          "IN",
+                                          "MI",
+                                          "OH"),
+                           "Midwest", 
+                    # south
+                    ifelse(ST_ABBR %in% c("DE",
+                                          "MD",
+                                          "DC",
+                                          "WV",
+                                          "VA",
+                                          "KY",
+                                          "NC",
+                                          "TN",
+                                          "SC",
+                                          "GA",
+                                          "FL",
+                                          "AL",
+                                          "MS",
+                                          "LA",
+                                          "AR",
+                                          "OK",
+                                          "TX"), 
+                           "South", 
+                    # west
+                    ifelse(ST_ABBR %in% c("WA",
+                                          "OR",
+                                          "CA",
+                                          "AK",
+                                          "ID",
+                                          "NV",
+                                          "UT",
+                                          "AZ",
+                                          "MT",
+                                          "WY",
+                                          "CO",
+                                          "NM", 
+                                          "HI"), 
+                           "West",
+                    # other region
+                           "No Region"))))))
+
+set.seed(3059)
+train_index <- createDataPartition(df$Dropouts_All,
+                    p = 0.7,
+                    list = FALSE)
+df_train <- df[train_index,]
+df_test <- df[-train_index,]
+
+```
+
+## EDA
+```{r}
+df_train <- df_train |>
+  mutate(num_region = as.numeric(region))
+num_var <- df_train[,c("Poverty_Pct", "Median_Household_Income", "E_TOTPOP", "Overall_SVI_Index", "Unemployment_Rate", "Employment_Rate_Men", "Employment_Rate_Women", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet", "num_region") ]
+par(mar=c(4, 4, 4, 1))
+chart.Correlation(num_var,
+                  main = "Figure 2: Correlation Plot for All Variables")
+
+
+```
+
+
+
+Response Variable
+```{r}
+par(mfrow=c(1,2))
+hist(df_train$Dropouts_All,
+     col = "#ff66c4",
+     main = "Figure 2: Distribution of Dropout Rate",
+     xlab = "Drop out Rate",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5)
+
+boxplot(df_train$Dropouts_All,
+        main = "Figure 3: Dropout Rate Boxplot",
+        ylab = "Dropout Rate",
+        #col = "#82a1fd",
+        col = "#82a1fd",
+        cex.axis = 1.5,
+        cex.lab = 1.5, 
+        cex.main = 1.5
+        )
+```
+Relatively normal with a slight right skew
+
+
+Outlier Analysis
+```{r}
+outliers <- df_train |>
+  filter(Dropouts_All < (quantile(Dropouts_All, 0.25) - 1.5 * IQR(Dropouts_All)) | 
+         Dropouts_All > (quantile(Dropouts_All, 0.75) + 1.5 * IQR(Dropouts_All)))
+outliers # nearly 50% dropout rates
+df_train <- anti_join(df_train, outliers)
+
+hist(df_train$Dropouts_All,
+     probability = TRUE,
+     col = "#ff66c4",
+     main = "Distribution of Dropout Rate",
+     xlab = "Drop out Rate",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     ylim = c(0,8))
+
+lines(density(df_train$Dropouts_All),
+      col =  "#c0504d",
+      lwd = 2)
+```
+Indiana, New York, Ohio, Pennsylvania, and Texas saw unusually high dropout rates around 40+%.  Remove for later analysis.
+
+
+
+Numeric Explanatory Variables
+```{r}
+num_var <- df_train[,c("Poverty_Pct", "Median_Household_Income", "E_TOTPOP", "Overall_SVI_Index", "Unemployment_Rate", "Employment_Rate_Men", "Employment_Rate_Women", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet") ]
+chart.Correlation(num_var)
+corrplot(cor(num_var))
+```
+
+High correlation(>0.7) between many explanatory variables, so choose the ones most correlated with dropouts_all.  Use Median_Household_Income rather than poverty_pct.  Employment rate women and men are highly correlated, but keep men because more correlated with dropouts_all.
+
+Now the variables are "Median_Household_Income", "E_TOTPOP", "Overall_SVI_Index", "Unemployment_Rate", "Employment_Rate_Men", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet".
+
+All of the explanatory variables except for svi index, high speed internet and sex_ratio are heavily right skewed, so I investigated transformations.
+```{r}
+png(
+file.path("_assets",
+"rec_trans.png"),
+width=1080,
+height=800,
+pointsize=30)
+
+par(mfrow = c(3, 2))
+symbox(df_train$Median_Household_Income,
+       #col = c("grey", "grey", "#7ed956"),
+       col = c("grey", "grey", "#428BCA"),
+       ylab = "Transformation Distribution",
+       main = "Potential Median Income Transformation Distributions",
+       cex.axis = 1.5,
+       cex.lab = 1.5, 
+       cex.main = 1.5) # use log bc similar enough to -0.5
+symbox(df_train$E_TOTPOP,
+       #col = c("grey", "grey", "#7ed956"),
+       col = c("grey", "grey", "#428BCA"),
+       ylab = "Transformation Distribution",
+       main = "Potential Population Transformation Distributions",
+       cex.axis = 1.5,
+       cex.lab = 1.5, 
+       cex.main = 1.5) # use log
+symbox(df_train$Unemployment_Rate,
+       #col = c("grey", "grey", "#7ed956"),
+       col = c("grey", "grey", "#428BCA"),
+       ylab = "Transformation Distribution",
+       main = "Potential Unemployment Rate Transformation Distributions",
+       cex.axis = 1.5,
+       cex.lab = 1.5, 
+       cex.main = 1.5) # use log
+symbox(df_train$Sex_Ratio, 
+       powers = seq(-5, 0, 1),
+       #col = c("grey", "#fef5a6", "grey", "grey", "grey"),
+       col = c("grey", "#428BCA", "grey", "grey", "grey"),
+       ylab = "Transformation Distribution",
+       main = "Potential Sex Ratio Transformation Distributions",
+       cex.axis = 1.5,
+       cex.lab = 1.5, 
+       cex.main = 1.5) # use -4
+symbox(df_train$Internet_Access, 
+       powers = seq(0, 6, 1),
+       #col = c("grey", "grey", "grey", "grey", "grey", "grey","#fef5a6"),
+       col = c("grey", "grey", "grey", "grey", "grey", "grey","#428BCA"),
+       ylab = "Transformation Distribution",
+       main = "Potential Internet Access Transformation Distributions",
+       cex.axis = 1.5,
+       cex.lab = 1.5, 
+       cex.main = 1.5) # use 6
+symbox(df_train$Employment_Rate_Men,,
+       powers = seq(12, 17, 1),
+       #col = c("grey", "grey", "grey", "grey", "grey", "grey","#fef5a6"),
+       col = c("grey", "grey", "grey", "grey","#428BCA"),
+       ylab = "Transformation Distribution",
+       main = "Potential Male Employment Rate Transformation Distributions",
+       cex.axis = 1.5,
+       cex.lab = 1.5, 
+       cex.main = 1.5) # use 6
+
+dev.off()
+```
+no good transformations for employment men, sex_ratio, and internet access for interpretability
+
+```{r}
+df_train <- df_train |>
+  mutate(ln_med_income = log(Median_Household_Income),
+         ln_pop = log(E_TOTPOP),
+         ln_unempl = log(Unemployment_Rate))
+num_var <- df_train[,c("ln_med_income", "ln_pop", "ln_unempl", "Overall_SVI_Index", "Employment_Rate_Men", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet")]
+chart.Correlation(num_var)
+
+```
+
+State Distributions
+```{r}
+boxplot(Dropouts_All~ST_ABBR,
+        data = df_train,
+        xlab = "State",
+        ylab = "Dropout Rate",
+        main = "Dropout Rate Distribution by State",
+        col = "#BFA6D9") 
+```
+Combine into region(too much noise)
+
+Region Distribution
+```{r}
+df_train <- df_train |>
+  mutate(region = as.factor(# northeast
+                    ifelse(ST_ABBR %in% c("ME",
+                                          "NH",
+                                          "MA",
+                                          "VT",
+                                          "NY",
+                                          "PA",
+                                          "NJ",
+                                          "CT",
+                                          "RI"),
+                           "Northeast",
+                    # midwest
+                    ifelse(ST_ABBR %in% c("ND",
+                                          "SD", 
+                                          "NE",
+                                          "KS",
+                                          "MN",
+                                          "IA",
+                                          "MO",
+                                          "WI",
+                                          "IL",
+                                          "IN",
+                                          "MI",
+                                          "OH"),
+                           "Midwest", 
+                    # south
+                    ifelse(ST_ABBR %in% c("DE",
+                                          "MD",
+                                          "DC",
+                                          "WV",
+                                          "VA",
+                                          "KY",
+                                          "NC",
+                                          "TN",
+                                          "SC",
+                                          "GA",
+                                          "FL",
+                                          "AL",
+                                          "MS",
+                                          "LA",
+                                          "AR",
+                                          "OK",
+                                          "TX"), 
+                           "South", 
+                    # west
+                    ifelse(ST_ABBR %in% c("WA",
+                                          "OR",
+                                          "CA",
+                                          "AK",
+                                          "ID",
+                                          "NV",
+                                          "UT",
+                                          "AZ",
+                                          "MT",
+                                          "WY",
+                                          "CO",
+                                          "NM", 
+                                          "HI"), 
+                           "West",
+                    # other region
+                           "No Region"))))))
+boxplot(Dropouts_All~region,
+        data = df_train, 
+        xlab = "Region",
+        ylab = "Dropout Rate",
+        main = "Dropout Rate Distribution by Region",
+        col = "#BFA6D9")
+df_train <- df_train |>
+  mutate(num_region = as.numeric(region)) # to view in correlation plots
+```
+https://www.researchgate.net/figure/United-States-census-regions-The-states-included-in-the-Northeast-Midwest-South-and_fig4_249967445
+
+
+```{r}
+num_var <- df_train[,c("ln_med_income", "ln_pop", "ln_unempl", "Overall_SVI_Index", "Employment_Rate_Men", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet", "num_region")]
+chart.Correlation(num_var)
+```
+
+
+
+
+## Modeling
+
+Full Linear Model
+```{r}
+full_model <- lm(Dropouts_All~ln_med_income + ln_pop + ln_unempl + Overall_SVI_Index + Employment_Rate_Men + Sex_Ratio + Internet_Access + High_Speed_Internet + region,
+                 data = df_train)
+summary(full_model)
+plot(full_model$fitted.values, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 7: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Full Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#ff66c4",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+
+Assumptions
+```{r}
+par(mfrow=c(1,2))
+plot(full_model,
+     col = "#ff66c4")
+ncvTest(full_model)
+vif(full_model)
+mmps(full_model)
+```
+
+
+
+Forward Selection
+```{r}
+fs_vars <- df_train[,c("ln_med_income", "ln_pop", "ln_unempl", "Overall_SVI_Index", "Employment_Rate_Men", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet", "region")]
+null_model <- lm(Dropouts_All~1, 
+                 data = fs_vars)
+forward_model <- stepAIC(null_model, 
+                         scope = list(lower = null_model,
+                                      upper = full_model,
+                                      direction = "forward"))
+summary(forward_model)
+plot(forward_model$fitted.values, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Forward Selection Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#f2bb29",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+use st_abbr, internet_access(4.55e-15), sex_ratio(2.48e-05), ln_med_income(0.000284), and ln_unempl(0.081666)
+
+
+Backward Propagation
+```{r}
+back_model <- stepAIC(full_model, 
+                      direction = "backward")
+summary(back_model)
+plot(back_model$fitted.values, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Backward Selection Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#82a1fd",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+Same variables as forward selection with similar significance and coefficients
+
+
+Random Forest
+```{r}
+rf_model <- randomForest(Dropouts_All~ln_med_income + ln_pop + ln_unempl + Overall_SVI_Index + Employment_Rate_Men + Sex_Ratio + Internet_Access + High_Speed_Internet + region, 
+                 data = df_train,
+                 ntree = 200,
+                 mtry = 4,
+                 importance = TRUE)
+print(rf_model)
+varImpPlot(rf_model)
+plot(rf_model$predicted, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Random Forest Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#7ed956",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+
+RF Assumptions
+```{r}
+rfKern_model <- npreg((df_train$Dropouts_All - rf_model$predicted) ~ rf_model$predicted)
+plot(rf_model$predicted,
+     (df_train$Dropouts_All - rf_model$predicted))
+lines(rf_model$predicted[order(rf_model$predicted)], fitted(rfKern_model)[order(rf_model$predicted)], col = "blue")
+
+qqnorm((df_train$Dropouts_All - rf_model$predicted))
+qqline((df_train$Dropouts_All - rf_model$predicted), col = "red")
+```
+Also determines that ln_unempl and overall SVI are least important.  Internet access is still the most important, but 
+
+Assumptions
+```{r}
+par(mfrow=c(1,2))
+plot(back_model,
+     col = "#82a1fd")
+ncvTest(back_model)
+vif(back_model)
+mmps(back_model)
+```
+Assumptions plots look good except Apache, Arizona has an unusually low dropout rate given its characteristics.  Does not pass NCV test but look good.  VIF all below 5.  Last mmp plot says model fits well.
+
+Standardized linear model for comparison
+```{r}
+df_train <- df_train |>
+  mutate(std_ln_income = scale(ln_med_income),
+         std_ln_pop = scale(ln_pop),
+         std_ln_unempl = scale(ln_unempl),
+         std_svi = scale(Overall_SVI_Index),
+         std_men = scale(Employment_Rate_Men),
+         std_sex = scale(Sex_Ratio),
+         std_internet = scale(Internet_Access),
+         std_high = scale(High_Speed_Internet))
+
+full_std_model <- lm(Dropouts_All~std_ln_income + std_ln_pop + std_ln_unempl + std_svi + std_men + std_sex + std_internet + std_high + region,
+                     data = df_train)
+summary(full_std_model)
+back_std_model <- stepAIC(full_std_model, 
+                      direction = "backward")
+summary(back_std_model) 
+sort(abs(back_std_model$coefficients), decreasing = TRUE)
+```
+Internet and regionSouth have the greatest effect.  In order, internet, south, income, pop, sex ratio, men employment, north east, west, high speed internet
+
+
+
+GAM using kernel regression adding numeric variables in order of rf
+
+Code
+```{r}
+# kernel regression
+system("R CMD SHLIB kern_reg.c")  # compile C functions
+dyn.load("kern_reg.dll")  # load in C functions
+kr = function(datax, datay, grid2, b){
+    n = length(datax)
+    m = length(grid2)
+    bw = b
+    g2 = grid2
+		a = .C("kernreg2", as.double(datax), as.double(datay), as.integer(n),
+		       as.double(bw), as.double(g2), as.integer(m), y = double(m))
+		a$y
+}
+```
+
+Internet Access
+```{r}
+plot(df_train$Internet_Access, df_train$Dropouts_All,
+     xlab = "Internet Access(%)",
+     ylab = "Dropouts(%)",
+     main = "Dropout Percentage vs. Internet Access",
+     col = "#ed7843",
+     lwd = 1.5,
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,)
+ests_internet <- kr(df_train$Internet_Access,
+                    df_train$Dropouts_All,
+                    grid2 = df_train$Internet_Access,
+                    b = bandwidth.scott(df_train$Internet_Access))
+internet_est_df <- data.frame(Internet_Access = df_train$Internet_Access,
+                              dropout_est = ests_internet)
+lines(internet_est_df[order(internet_est_df$Internet_Access),]$Internet_Access, 
+      internet_est_df[order(internet_est_df$Internet_Access),]$dropout_est,
+      col = "black",
+      lwd = 2,
+      lty = 2)
+y1 <- df_train$Dropouts_All - internet_est_df$dropout_est
+```
+
+
+Sex Ratio
+```{r}
+plot(df_train$Sex_Ratio,
+     y1,
+     xlab = "Sex Ratio",
+     ylab = "Residuals",
+     main = "Residuals after 1ksmooth vs. Sex Ratio",
+     col = "#ed7843",
+     lwd = 1.5,
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5)
+ests_sex <- kr(df_train$Sex_Ratio,
+               y1,
+               grid2 = df_train$Sex_Ratio,
+               b = bandwidth.scott(df_train$Sex_Ratio))
+sex_est_df <- data.frame(Sex_Ratio = df_train$Sex_Ratio,
+                         resid_est = ests_sex)
+lines(sex_est_df[order(sex_est_df$Sex_Ratio),]$Sex_Ratio, 
+      sex_est_df[order(sex_est_df$Sex_Ratio),]$resid_est,
+      col = "black",
+      lwd = 2,
+      lty = 2)
+y2 <- y1 - sex_est_df$resid_est
+```
+
+High Speed Internet
+```{r}
+plot(df_train$High_Speed_Internet,
+     y2,
+     xlab = "High Speed Internet Access(%)",
+     ylab = "Residuals",
+     main = "Residuals after 2ksmooths vs. High Speed Internet Access",
+     col = "#ed7843",
+     lwd = 1.5,
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5)
+ests_high <- kr(df_train$High_Speed_Internet,
+                y2,
+                grid2 = df_train$High_Speed_Internet,
+                b = bandwidth.scott(df_train$High_Speed_Internet))
+high_est_df <- data.frame(High_Speed_Internet = df_train$High_Speed_Internet,
+                          resid_est = ests_high)
+lines(high_est_df[order(high_est_df$High_Speed_Internet),]$High_Speed_Internet, 
+      high_est_df[order(high_est_df$High_Speed_Internet),]$resid_est,
+      col = "black",
+      lwd = 2,
+      lty = 2)
+y3 <- y2 - high_est_df$resid_est
+hist(y3)
+```
+
+Employment Rate Men
+```{r}
+plot(df_train$Employment_Rate_Men,
+     y3,
+     xlab = "Male Employment Rate",
+     ylab = "Residuals",
+     main = "Residuals after 3ksmooths vs. Male Employment Rate",
+     col = "#ed7843",
+     lwd = 1.5,
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5)
+ests_men <- kr(df_train$Employment_Rate_Men,
+               y3,
+               grid2 = df_train$Employment_Rate_Men,
+               b = bandwidth.scott(df_train$Employment_Rate_Men))
+men_est_df <- data.frame(Employment_Rate_Men = df_train$Employment_Rate_Men,
+                          resid_est = ests_men)
+lines(men_est_df[order(men_est_df$Employment_Rate_Men),]$Employment_Rate_Men, 
+      men_est_df[order(men_est_df$Employment_Rate_Men),]$resid_est,
+      col = "black",
+      lwd = 2,
+      lty = 2)
+y4 <- y3 - men_est_df$resid_est
+```
+
+Final Residuals
+```{r}
+hist(y4,
+     main = "Distribution of GAM Residuals",
+     xlab = "Residual",
+     col = "#ed7843",
+     lwd = 1.5,
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5)
+```
+Centered at zero magnitude less than 0.15
+
+R GAM
+```{r}
+gam_model <- gam(Dropouts_All~s(Internet_Access) + s(Sex_Ratio) + s(High_Speed_Internet) + s(Employment_Rate_Men) + s(ln_pop) + s(ln_med_income) + s(ln_unempl)+ s(Overall_SVI_Index), 
+                 data = df_train)
+final_gam_model <- gam(Dropouts_All~s(Internet_Access) + s(Sex_Ratio) + s(High_Speed_Internet) + s(Employment_Rate_Men) + s(ln_pop) + s(ln_med_income), 
+                 data = df_train)
+summary(gam_model)
+summary(final_gam_model)
+plot(gam_model$fitted.values, df_train$Dropouts_All)
+abline(a = 0, b = 1)
+```
+
+
+
+
+
+## Test Data
+```{r}
+df_test <- df_test |>
+  mutate(ln_med_income = log(Median_Household_Income),
+         ln_pop = log(E_TOTPOP),
+         ln_unempl = log(Unemployment_Rate))
+df_test <- df_test |>
+  mutate(region = as.factor(# northeast
+                    ifelse(ST_ABBR %in% c("ME",
+                                          "NH",
+                                          "MA",
+                                          "VT",
+                                          "NY",
+                                          "PA",
+                                          "NJ",
+                                          "CT",
+                                          "RI"),
+                           "Northeast",
+                    # midwest
+                    ifelse(ST_ABBR %in% c("ND",
+                                          "SD", 
+                                          "NE",
+                                          "KS",
+                                          "MN",
+                                          "IA",
+                                          "MO",
+                                          "WI",
+                                          "IL",
+                                          "IN",
+                                          "MI",
+                                          "OH"),
+                           "Midwest", 
+                    # south
+                    ifelse(ST_ABBR %in% c("DE",
+                                          "MD",
+                                          "DC",
+                                          "WV",
+                                          "VA",
+                                          "KY",
+                                          "NC",
+                                          "TN",
+                                          "SC",
+                                          "GA",
+                                          "FL",
+                                          "AL",
+                                          "MS",
+                                          "LA",
+                                          "AR",
+                                          "OK",
+                                          "TX"), 
+                           "South", 
+                    # west
+                    ifelse(ST_ABBR %in% c("WA",
+                                          "OR",
+                                          "CA",
+                                          "AK",
+                                          "ID",
+                                          "NV",
+                                          "UT",
+                                          "AZ",
+                                          "MT",
+                                          "WY",
+                                          "CO",
+                                          "NM", 
+                                          "HI"), 
+                           "West",
+                    # other region
+                           "No Region"))))))
+```
+
+Back Model
+```{r}
+fitted_vals <- predict(back_model, newdata = df_test)
+plot(df_test$Dropouts_All,
+     fitted_vals,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Backward Selection Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#82a1fd",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+RMSE(fitted_vals, df_test$Dropouts_All)
+```
+
+Forward Model
+```{r}
+fitted_vals <- predict(forward_model, newdata = df_test)
+plot(df_test$Dropouts_All,
+     fitted_vals)
+abline(a = 0, b = 1, col = "red", lty = 2)
+```
+
+Full Model
+```{r}
+fitted_vals <- predict(full_model, newdata = df_test)
+plot(fitted_vals,
+     df_test$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Full Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#ff66c4",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2)
+RMSE(fitted_vals, df_test$Dropouts_All)
+```
+
+Random Forest Model
+```{r}
+fitted_vals <- predict(rf_model, newdata = df_test)
+plot(df_test$Dropouts_All,
+     fitted_vals,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Random Forest Linear Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#7ed956",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+RMSE(fitted_vals, df_test$Dropouts_All)
+```
+
+
+GAM
+```{r}
+fitted_vals <- predict(gam_model, newdata = df_test)
+plot(df_test$Dropouts_All,
+     fitted_vals,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Generalized Additive Model",
+     cex.axis = 1.5,
+     cex.lab = 1.5, 
+     cex.main = 1.5,
+     col = "#7ed956",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+RMSE(fitted_vals, df_test$Dropouts_All)
+```
+
+
+## Cross Validation
+
+10 fold
+```{r}
+train_control <- trainControl(method = "cv", 
+                              number = 10,
+                              savePredictions = TRUE)
+```
+
+
+Full Model
+```{r}
+model<- train(Dropouts_All~ln_med_income + ln_pop + ln_unempl + Overall_SVI_Index + Employment_Rate_Men + Sex_Ratio + Internet_Access + High_Speed_Internet + region,
+              data=df, 
+              trControl=train_control, 
+              method="lm") 
+print(model)
+```
+
+Backward/Forward Model
+```{r}
+model<- train(Dropouts_All~Internet_Access + region + ln_med_income + Sex_Ratio + ln_pop + Employment_Rate_Men + High_Speed_Internet,
+              data=df, 
+              trControl=train_control, 
+              method="lm") 
+print(model)
+```
+
+Random Forest Model
+```{r}
+model<- train(Dropouts_All~ln_med_income + ln_pop + ln_unempl + Overall_SVI_Index + Employment_Rate_Men + Sex_Ratio + Internet_Access + High_Speed_Internet + region, 
+              data = df,
+              method = "rf", 
+              trControl = train_control,
+              importance = TRUE)
+print(model)
+varImp(model)
+```
+
+
+
+```{r}
+system("R CMD SHLIB rand_forest_cv.c")  # compile C functions
+dyn.load("rand_forest_cv.dll")  # load in C functions
+pred_rf <- df_train[,c("ln_med_income", "ln_pop", "ln_unempl", "Overall_SVI_Index", "Employment_Rate_Men", "Sex_Ratio", "Internet_Access", "High_Speed_Internet")]
+
+mse <- 0
+n <- nrow(df_train)
+p <- ncol(pred_rf)
+importance <- integer(p)
+mae <- 0
+r2 <- 0
+output <- .C("rf_cv",
+   as.double(as.matrix(pred_rf)),
+   as.double(df_train$Dropouts_All),
+   as.integer(sample(rep(1:10, length.out = n))),
+   as.integer(n),
+   as.integer(p),
+   as.integer(500),  # n_trees
+   mse = as.double(mse),
+   importance = importance,
+   mae = as.double(mae),
+   r2 = as.double(r2)
+   )
+output$mse
+output$importance
+output$mae
+output$r2
+var_imp <- data.frame(vars = colnames(pred_rf),
+                      importance = output$importance)
+var_imp[order(var_imp$importance,
+              decreasing = TRUE),]
+```
+unemployment rate, internet access, sex_ratio, median income, and access to high speed internet were the most important predictors
+
+
+
+## Outliers
+
+Full model
+```{r}
+predictions_full <- predict(full_model, newdata = outliers)
+plot(predictions_full, outliers$Dropouts_All,
+     xlim = c(0,1),
+     ylim = c(0,1))
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+
+
+Backward/Forward
+```{r}
+predictions_back <- predict(back_model, newdata = outliers)
+plot(predictions_back, outliers$Dropouts_All,
+     xlim = c(0,1),
+     ylim = c(0,1))
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+
+Random Forest
+```{r}
+predictions_rf <- predict(rf_model, newdata = outliers)
+plot(predictions_rf, outliers$Dropouts_All,
+     xlim = c(0,1),
+     ylim = c(0,1))
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+
+GAM
+```{r}
+predictions_gam <- predict(final_gam_model, newdata = outliers)
+plot(predictions_gam, outliers$Dropouts_All,
+     xlim = c(0,1),
+     ylim = c(0,1))
+abline(a = 0, b = 1, col = "black", lty = 2, lwd = 2)
+```
+
+```{r}
+outlier_preds <- data.frame(full = predictions_full,
+                            back = predictions_back,
+                            rf = predictions_rf,
+                            gam = data.frame(predictions_gam)$predictions_gam,
+                            actual = outliers$Dropouts_All)
+outlier_preds <- outlier_preds %>%
+  pivot_longer(cols = c("full", "back", "rf", "gam"), names_to = "model", values_to = "prediction") 
+outlier_preds$model <- as.factor(outlier_preds$model)
+color_map <- c("full" = "#A1C7EC", "back" = "#428BCA", "rf" = "#808080", "gam" = "black")
+point_colors <- color_map[outlier_preds$model]
+plot(outlier_preds$prediction,
+     outlier_preds$actual,
+     col = point_colors,
+     pch = 19,
+     xlim = c(0.1,0.3),
+     ylim = c(0.2,0.6),
+     lwd = 2,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 21: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Outlying Dropout Rate Fit")
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+legend("topright", legend = names(color_map), col = color_map, pch = 19, pt.lwd = 2, title = "Model")
+```
+
+
+
+
+
+Paper Visualizations
+
+Initial Correlation Plot
+```{r}
+png(
+file.path("_assets",
+"allVar_corrplot.png"),
+width=1200,
+height=1000,
+pointsize=30)
+
+chart.Correlation(num_var,
+                  main = "Figure 2: Correlation Plot for All Variables")
+dev.off()
+```
+
+
+Dropout Boxplot
+```{r}
+png(
+file.path("_assets",
+"dropout_boxplot.png"),
+width=1200,
+height=1000,
+pointsize=30)
+boxplot(df_train$Dropouts_All,
+        main = "Figure 3: Dropout Rate Boxplot",
+        ylab = "Dropout Rate",
+        col = "#428BCA"
+        )
+dev.off()
+```
+
+No dropout outlier histogram
+```{r}
+png(
+file.path("_assets",
+"dropoutClean_hist.png"),
+width=1200,
+height=1000,
+pointsize=30)
+hist(df_train$Dropouts_All,
+     probability = TRUE,
+     #col = "#ff66c4",
+     col = "#428BCA",
+     main = "Figure 4: Distribution of Dropout Rate",
+     xlab = "Drop out Rate",
+     ylim = c(0,8))
+dev.off()
+```
+
+Transformation Recommendations
+```{r}
+png(
+file.path("_assets",
+"rec_trans.png"),
+width=1200,
+height=1000,
+pointsize=30)
+
+par(mfrow = c(3, 2), oma = c(0, 0, 3, 0))
+symbox(df_train$Median_Household_Income,
+       #col = c("grey", "grey", "#7ed956"),
+       col = c("grey", "grey", "#428BCA"),
+       ylab = "Distribution",
+       main = "Figure 5a: Potential Median Income Distributions",
+       cex.main = 0.8) # use log bc similar enough to -0.5
+symbox(df_train$E_TOTPOP,
+       #col = c("grey", "grey", "#7ed956"),
+       col = c("grey", "grey", "#428BCA"),
+       ylab = "Distribution",
+       main = "Figure 5b: Potential Population Distributions",
+       cex.main = 0.8) # use log
+symbox(df_train$Unemployment_Rate,
+       #col = c("grey", "grey", "#7ed956"),
+       col = c("grey", "grey", "#428BCA"),
+       ylab = "Distribution",
+       main = "Figure 5c: Potential Unemployment Rate Distributions",
+       cex.main = 0.8) # use log
+symbox(df_train$Sex_Ratio, 
+       powers = seq(-5, 0, 1),
+       #col = c("grey", "#fef5a6", "grey", "grey", "grey"),
+       col = c("grey", "#428BCA", "grey", "grey", "grey"),
+       ylab = "Distribution",
+       main = "Figure 5d: Potential Sex Ratio Distributions",
+       cex.main = 0.8) # use -4
+symbox(df_train$Internet_Access, 
+       powers = seq(0, 6, 1),
+       #col = c("grey", "grey", "grey", "grey", "grey", "grey","#fef5a6"),
+       col = c("grey", "grey", "grey", "grey", "grey", "grey","#428BCA"),
+       ylab = "Distribution",
+       main = "Figure 5e: Potential Internet Access Distributions",
+       cex.main = 0.8) # use 6
+symbox(df_train$Employment_Rate_Men,,
+       powers = seq(12, 17, 1),
+       #col = c("grey", "grey", "grey", "grey", "grey", "grey","#fef5a6"),
+       col = c("grey", "grey", "grey", "grey","#428BCA"),
+       ylab = "Distribution",
+       main = "5f:Potential Male Employment Rate Distributions",
+       cex.main = 0.8)
+mtext("Potential Transformations for Skewed Variables", outer = TRUE)
+dev.off()
+
+
+```
+
+
+Final Variable Correlation Plot
+```{r}
+png(
+file.path("_assets",
+"final_var_corrplot.png"),
+width=1200,
+height=1000,
+pointsize=30)
+num_var <- df_train[,c("ln_med_income", "ln_pop", "ln_unempl", "Overall_SVI_Index", "Employment_Rate_Men", "Sex_Ratio", "Dropouts_All", "Internet_Access", "High_Speed_Internet")]
+chart.Correlation(num_var,
+                  main = "Figure 6: Correlation Plot for Cleaned Variables")
+dev.off()
+```
+
+
+Full Linear Model Observed vs. Fitted Plot
+```{r}
+png(
+file.path("_assets",
+"full_model_fit.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(full_model$fitted.values, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 7: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Full Linear Model",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+```
+
+
+Full Model Assumption Plots
+```{r}
+png(
+file.path("_assets",
+"full_model_assump.png"),
+width=1200,
+height=1000,
+pointsize=30)
+par(mfrow=c(2,2))
+plot(full_model,
+     col = "#6fa6d1")
+mtext("Figure 8: Full Model Assumption Plots", outer = TRUE, line = -2)
+dev.off()
+```
+
+Full Model Validation Plot
+```{r}
+png(
+file.path("_assets",
+"full_model_valid.png"),
+width=1200,
+height=1000,
+pointsize=30)
+fitted_vals <- predict(full_model, newdata = df_test)
+plot(fitted_vals,
+     df_test$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 9: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Full Linear Model on Testing Data",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+```
+
+
+Forward/Backward Model Observed vs. Fitted Plot
+```{r}
+png(
+file.path("_assets",
+"fb_model_fit.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(back_model$fitted.values, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 10: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Backward/Forward Selection Linear Model",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+```
+
+
+Forward/Backward Model Assumption Plots
+```{r}
+png(
+file.path("_assets",
+"fb_model_assump.png"),
+width=1200,
+height=1000,
+pointsize=30)
+par(mfrow=c(2,2))
+plot(back_model,
+     col = "#6fa6d1")
+mtext("Figure 11: Backward/Forward Model Assumption Plots", outer = TRUE, line = -2)
+dev.off()
+```
+
+Backward/Forward Model Validation Plot
+```{r}
+png(
+file.path("_assets",
+"fb_model_valid.png"),
+width=1200,
+height=1000,
+pointsize=30)
+fitted_vals <- predict(back_model, newdata = df_test)
+plot(fitted_vals,
+     df_test$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 12: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Backward/Forward Model on Testing Data",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+RMSE(fitted_vals, df_test$Dropouts_All)
+```
+
+
+Random Forest Model Observed vs. Predicted Plot
+```{r}
+png(
+file.path("_assets",
+"rf_model_fit.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(rf_model$predicted, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 13: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Random Forest Linear Model",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+```
+
+
+Random Forest Variable Importance Plot
+```{r}
+png(
+file.path("_assets",
+"rf_model_varImp.png"),
+width=1200,
+height=1000,
+pointsize=30)
+varImpPlot(rf_model,
+           main = "Figure 14: Random Forest Variable Importance")
+dev.off()
+```
+
+
+Random Forest 10 Fold Validation Importance Table
+```{r}
+xtb <- varImp(model)$importance
+
+xttbl <-
+xtable(xtb,
+caption="Table 1: Random Forest Variable Importance",
+label="tab:rfvi_cv10")
+
+xxx <- print(xttbl, table.placement="H") ### need LaTeX pkg float
+writeLines( xxx, file.path("_assets", "rf_imp_table.tex") )
+```
+
+Internet Access Kernel Regression
+```{r}
+png(
+file.path("_assets",
+"kr1.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(df_train$Internet_Access, df_train$Dropouts_All,
+     xlab = "Internet Access(%)",
+     ylab = "Dropouts(%)",
+     main = "Figure 15: Dropout Percentage vs. Internet Access",
+     col = "#6fa6d1",
+     lwd = 1.5)
+lines(internet_est_df[order(internet_est_df$Internet_Access),]$Internet_Access, 
+      internet_est_df[order(internet_est_df$Internet_Access),]$dropout_est,
+      col = "#d30b0d",
+      lwd = 2,
+      lty = 2)
+dev.off()
+```
+
+
+Sex Ratio Kernel Regression 
+```{r}
+png(
+file.path("_assets",
+"kr2.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(df_train$Sex_Ratio,
+     y1,
+     xlab = "Sex Ratio",
+     ylab = "Residuals",
+     main = "Figure 16: Residuals after 1ksmooth vs. Sex Ratio",
+     col = "#6fa6d1",
+     lwd = 1.5)
+lines(sex_est_df[order(sex_est_df$Sex_Ratio),]$Sex_Ratio, 
+      sex_est_df[order(sex_est_df$Sex_Ratio),]$resid_est,
+      col = "#d30b0d",
+      lwd = 2,
+      lty = 2)
+dev.off()
+```
+
+
+High Speed Internet Access Kernel Regression
+```{r}
+png(
+file.path("_assets",
+"kr3.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(df_train$High_Speed_Internet,
+     y2,
+     xlab = "High Speed Internet Access(%)",
+     ylab = "Residuals",
+     main = "Figure 17: Residuals after 2ksmooths vs. High Speed Internet Access",
+     col = "#6fa6d1",
+     lwd = 1.5)
+lines(high_est_df[order(high_est_df$High_Speed_Internet),]$High_Speed_Internet, 
+      high_est_df[order(high_est_df$High_Speed_Internet),]$resid_est,
+      col = "#d30b0d",
+      lwd = 2,
+      lty = 2)
+dev.off
+```
+
+GAM Residuals
+```{r}
+png(
+file.path("_assets",
+"gam_resid.png"),
+width=1200,
+height=1000,
+pointsize=30)
+hist(y3,
+     col = "#6fa6d1",
+     xlab = "Residuals",
+     main = "Figure 18: Histogram of GAM Residuals after 3 KSmooths")
+dev.off()
+```
+
+GAM Fit Plot
+```{r}
+png(
+file.path("_assets",
+"gam_fit.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(gam_model$fitted.values, df_train$Dropouts_All,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 19: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Generalized Additive Model",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+```
+
+GAM Validation
+```{r}
+png(
+file.path("_assets",
+"gam_valid.png"),
+width=1200,
+height=1000,
+pointsize=30)
+fitted_vals <- predict(gam_model, newdata = df_test)
+plot(df_test$Dropouts_All,
+     fitted_vals,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 20: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Generalized Additive Model on Testing Data",
+     col = "#6fa6d1",
+     lwd = 1.5)
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+dev.off()
+RMSE(fitted_vals, df_test$Dropouts_All)
+```
+
+
+
+Variable importance table based on each model
+```{r}
+rtb <- data.frame(Ranking = c(1:9),
+                  `Full Model` = c("Internet Access(-)", "Region", "Median Household Income(-)", "Male-to-Female Ratio(+)", "Population(+)", "High Speed Internet(+)", "Unemployment Rate(-)", "Male Employment Rate(+)", "SVI(+)"),
+                  `Propegation Model` = c("Internet Access(-)", "Region", "Median Household Income(-)", "Male-to-Female Ratio(+)", "Population(+)", "High Speed Internet(+)", "Unemployment Rate(-)", "Male Employment Rate", "SVI"),
+                  `Random Forest` = c("Internet Access", "Male-to-Female Ratio", "High Speed Internet", "Male Enmployment Rate", "Region", "Population", "Median Household Income", "Unemployment Rate", "SVI"),
+                  `Generalized Additive Model` = c("Internet Access(-)", "Male-to-Female Ratio(+)", "Median Household Income(+)", "Male Employment Rate(-)", "Population", "High-Speed Internet", "Unemployment Rate", "SVI", "Region(N/A)"))
+
+colnames(rtb) <- c("Ranking", "Full Model", "Propegation Model", "Random Forest", "Generalized Additive Model")
+
+xttbl <-
+xtable(rtb,
+caption="Table 2: All Models Variable Importance",
+label="tab:varImpAll")
+
+xxx <- print(xttbl, table.placement="H", rownames = FALSE) ### need LaTeX pkg float
+writeLines( xxx, file.path("_assets", "all_imp_table.tex") )
+```
+
+
+Outlier Analysis
+```{r}
+png(
+file.path("_assets",
+"outlier_fit.png"),
+width=1200,
+height=1000,
+pointsize=30)
+plot(outlier_preds$prediction,
+     outlier_preds$actual,
+     col = point_colors,
+     pch = 19,
+     xlim = c(0.1,0.3),
+     ylim = c(0.2,0.6),
+     lwd = 2,
+     xlab = "Predicted Dropout Rate",
+     ylab = "Observed Dropout Rate",
+     main = "Figure 21: Observed Dropout Rate vs. Predicted Dropout Rate",
+     sub = "Outlying Dropout Rate Fit")
+abline(a = 0, b = 1, col = "#d30b0d", lty = 2, lwd = 2)
+legend("topright", legend = names(color_map), col = color_map, pch = 19, pt.lwd = 2, title = "Model")
+dev.off()
+```
+
+
+```{r}
+
+summary(outliers)
+summary(df_train)
+```
+
+
+
+
+
+
+
+
+
+
+
+

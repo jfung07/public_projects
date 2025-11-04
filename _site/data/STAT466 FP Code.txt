@@ -1,0 +1,171 @@
+---
+title: "Stat466 FP Code"
+author: "Julia Fung"
+format: html
+editor: visual
+---
+
+### Packages
+
+```{r}
+library(tidyverse)
+library(readxl)
+```
+
+### Analysis With Outliers
+
+Dataset
+
+```{r}
+df <- read_excel("C:/Users/pband/Downloads/Stat466 Stuff/STAT 466 Spring 2023_Final Project Data Set for Students.xlsx")
+```
+
+The response variable of interest is the time to unscrew a screw in different conditions.
+
+ANOVA Results
+
+```{r}
+full_aov <- aov(Time ~ Participant + Distraction + Hand + Direction,
+            data = df)
+summary(full_aov)
+```
+
+Participant and Direction appear to be significant predictors for time to unscrew the screw. Hand appears to be slightly significant.
+
+Check Assumptions
+
+```{r}
+par(mfrow = c(2,2))
+plot(full_aov)
+```
+
+There is slight evidence for nonnormality in times.
+
+Look at linear model
+
+```{r}
+full_model <- lm(Time ~ Participant + Distraction + Hand + Direction,
+                 data = df)
+summary(full_model)
+```
+
+After adjusting for all other variables, unscrewing outward takes longer and using the nondominant hand takes longer. There is noticeable participant to participant variation in time.
+
+Severity
+
+```{r}
+confint(full_model)
+```
+
+#### Log Transformation
+
+Data set
+
+```{r}
+adj_orig <- df|> 
+  mutate(ln_time = log(Time))
+```
+
+ANOVA
+
+```{r}
+adj_orig_aov <- aov(ln_time ~ Participant + Distraction + Hand + Direction,
+            data = adj_orig)
+summary(adj_orig_aov)
+```
+
+Participant, Hand and Direction appear to be significant predictors for time to unscrew the screw.
+
+Assumptions
+
+```{r}
+par(mfrow = c(2,2))
+plot(adj_orig_aov)
+```
+
+There is slight evidence for nonnormality in times.
+
+### Without Outliers(observations 48, 50, 52)
+
+#### No transformation
+
+Dataset
+
+```{r}
+df_clean <- df[-c(48, 50, 52), ]
+```
+
+ANOVA
+
+```{r}
+clean_aov <- aov(Time ~ Participant + Distraction + Hand + Direction,
+            data = df_clean)
+summary(clean_aov)
+```
+
+Participant and Direction appear to be significant predictors for time to unscrew the screw. Hand appears to be slightly significant.
+
+Assumptions
+
+```{r}
+par(mfrow = c(2,2))
+plot(clean_aov)
+```
+
+There is slight evidence for nonnormality in times.
+
+```{r}
+hist(df_clean$Time)
+```
+
+Right skew
+
+#### Log Transform Response
+
+Dataset
+
+```{r}
+df_adj <- df_clean |>
+            mutate(ln_time = log(Time))
+```
+
+ANOVA
+
+```{r}
+adj_aov <- aov(ln_time ~ Participant + Distraction + Hand + Direction,
+               data = df_adj)
+summary(adj_aov)
+```
+
+Participant(block), Hand, and Direction appear to be significant predictors for time to unscrew the screw.
+
+Assumptions
+
+```{r}
+par(mfrow = c(2,2))
+plot(adj_aov)
+```
+
+Better satisfies assumptions
+
+Look at linear model
+
+```{r}
+adj_model <- lm(ln_time ~ Participant + Distraction + Hand + Direction,
+                 data = df_adj)
+summary(adj_model)
+```
+
+After adjusting for all other variables, unscrewing outward takes longer and using the nondominant hand takes longer. There is noticeable participant to participant variation in time.
+
+Severity
+
+```{r}
+confint(adj_model)
+```
+
+Because distraction is not relevant run paired tests on participants look at tukey factorial difference tests
+
+![Connecting Letters and Estimates](Stat466%20FP%20Connecting%20Letters.jpg)
+
+The outward treatments produce different results from the inward treatments which are different from each other. Hand only affects time when unscrewing the bolt inward.

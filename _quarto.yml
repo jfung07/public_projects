@@ -1,0 +1,23 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Julia Fung's Portfolio"
+  navbar: # can do sidebar(navbar) + contents(left)
+    right: # left alginment on nav bar
+      - href: index.qmd
+        text: Home # clicking home brings user to index.qmd
+      - coursework.qmd
+      - projects.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+editor: visual
+

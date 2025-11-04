@@ -1,0 +1,50 @@
+---
+title: "Dropout Rate and Environment Project"
+---
+
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: black;
+  padding: 8px 12px;
+  border: 1px solid black;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+## Introduction
+The California Learning Resource Network describes dropping out as a cycle, where a student faces challenges social, economic, academic or a mix, so they drop out of school.  After the student drops out, the student has fewer options with lower salary caps leading to increased poverty risk.  If these students decide to have families, The Heritage found that children with parents who dropped out are 200% more at risk to not finish high school.  To reduce contributions to the loop, I analyzed Lincoln Groves et al.'s dataset about environmental variables and county drop out rates.
+
+## Data Cleaning
+The dataset includes 74 variables, but after combing through past research I chose poverty percentage, median household income, population, social vulnerability index(SVI), unemployment rate(male and female), gender ratio, internet access, high speed internet access, and state.  I transformed the skewed variables and removed the variables that had lower correlation with dropout rate and high correlation with another variable. 
+
+## Analysis
+I created five different models to see what best described a county's dropout rate.  The linear model explained 14.6% of drop out rate variation.  The forward and backward propagation models explained 14.2% of variation, and the random forest model explained 65.08% of variation.  The generalized additive model saw some error reduction after adding four variables with residuals withing 0.15%.  10-fold cross validation showed that the models were fairly robust as the root mean squared errors accros the models were less that 0.08%.
+
+## Outcome
+A random forest model that internet access, high speed internet access, gender ratio, male employment rate, and region best describes drop out rates explaining about 65% of drop out rate variation.  Further research might include more demographic information and investigate post-pandemic drop out rates.
+
+## Resources
+<a href="pdfs/JFung Stats404 Final Project.pdf" class="btn">Presentation</a>
+
+<a href="data/Vulnerable_Populations_DataSet.csv" class="btn">Dataset</a>
+
+<a href="data/Stats404 Project Ideas.txt" class="btn">R code</a>
+
+<a href="data/kern_den.c" class="btn">C Kernel Density Function</a>
+
+<a href="data/kern_reg.c" class="btn">C Kernel Regression Function</a>
+

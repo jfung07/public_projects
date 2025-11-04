@@ -1,0 +1,29 @@
+---
+title: "Coursework"
+---
+
+```{r}
+#| echo: false
+library(DT)
+# term(c1), class(c2), description(c3), institution(c4)
+Term <- c("Spring 2020", "Fall 2020", "Fall 2020", "Fall 2020", "Winter 2020", "Winter 2020", "Spring 2021", "Spring 2021", "Spring 2021", "Fall 2021", "Fall 2021", "Fall 2021", "Winter 2022", "Winter 2022", "Winter 2022", "Spring 2022", "Spring 2022", "Spring 2022", "Fall 2022", "Fall 2022", "Fall 2022", "Fall 2022", "Winter 2023", "Winter 2023", "Winter 2023", "Spring 2023", "Spring 2023", "Spring 2023", "Spring 2023", "Spring 2023", "Fall 2024", "Fall 2024", "Winter 2025", "Winter 2025", "Spring 2025", "Spring 2025", "Fall 2025", "Fall 2025")
+
+Class <- c("Calculus 4", "Linear Algebra 1", "Methods of Proof", "Intro to Probability", "Vector Analysis", "Linear Algebra 2", "Data Structures", "Differential Equations 1", "Linear Algebra 3", "Combinatorial Math", "Linear Analysis 2", "Intro to Analysis 1", "Into to Analysis 2", "Differential Equations 2", "Design and Analysis of Experiments 1", "Intro to Data Science", "Applied Linear Models", "Design and Analysis of Experiments 2", "Abstract Algebra 1", "Statistical Computing with SAS", "Multilevel and Mixed Modeling", "Probability Theory", "Abstract Algebra 2", "Statistical Computing with R", "Estimation and Sampling Theory", "Abstract Algebra 3", "Statistical Communication", "Applied Multivariate Statistics", "Mathematical Statistics", "Statistical Consulting", "Intro to Probability Modeling", "Applied Regression", "Survey of Methods in Modern Statistics", "Multivariate Statistical Analysis", "Statistical Computing and Programming", "Data Management", "Machine Learning", "Data Visualization")
+
+Description <- c("MATH241", "MATH206", "MATH248", "STAT305", "MATH304", "MATH306", "CPE202", "MATH242", "MATH406", "MATH336", "MATH344", "MATH412", "MATH413", "MATH416", "STAT323", "DATA301", "STAT334", "STAT423", "MATH481", "STAT330", "STAT414", "STAT425", "MATH482", "STAT331", "STAT426", "MATH483", "STAT365", "STAT419", "STAT427", "STAT466", "STATS400", "STATS402", "STATS401", "STATS411", "STATS 404", "STATS405", "STATS413", "STATS422")
+
+Institution <- c("Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "Cal Poly", "UCLA", "UCLA", "UCLA", "UCLA", "UCLA", "UCLA", "UCLA", "UCLA")
+
+urls <- c("https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/241.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/206.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/248.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/305-2178.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/304.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/306.pdf", "https://catalog.calpoly.edu/coursesaz/cpe/", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/242.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/406.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/336.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/344.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/412.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/413.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/416.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/323%20523-2158.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/DATA301-ECO%20Winter%202019.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/324-2162.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/423-2162.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/481.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/330-2158.pdf", "https://catalog.calpoly.edu/coursesaz/stat/", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/425-2178.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/482.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/331-2158.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/426-2158.pdf", "https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/483.pdf", "https://catalog.calpoly.edu/coursesaz/stat/", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/419-2162.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/427-2158.pdf", "https://content-calpoly-edu.s3.amazonaws.com/statistics/1/documents/Courses/ECOs/465-2158.pdf", "https://catalog.registrar.ucla.edu/course/2023/stats400?siteYear=2023", "https://catalog.registrar.ucla.edu/course/2023/stats402?siteYear=2023", "https://catalog.registrar.ucla.edu/course/2023/stats401?siteYear=2023", "https://catalog.registrar.ucla.edu/course/2023/stats411?siteYear=2023", "https://catalog.registrar.ucla.edu/course/2023/stats404?siteYear=2023", "https://catalog.registrar.ucla.edu/course/2023/stats405?siteYear=2023", "https://catalog.registrar.ucla.edu/course/2024/stats413?siteYear=2024", "https://catalog.registrar.ucla.edu/course/2024/stats422?siteYear=2024")
+
+Description_links <- paste0('<a href="', urls, '"target="_blank">', Description, '</a>')
+class_df <- data.frame(Class, Description = Description_links, Institution, Term,
+stringsAsFactors = FALSE)
+datatable(class_df, escape = FALSE, rownames = FALSE, options = list(pageLength = 10, lengthMenu = c(5, 10, 25, 50)))
+```
+
+
+
+
+
+

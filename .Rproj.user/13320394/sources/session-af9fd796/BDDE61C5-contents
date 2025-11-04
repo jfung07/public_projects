@@ -1,0 +1,74 @@
+---
+title: "Ergonomics Experiment Recommendations"
+---
+
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: black;
+  padding: 8px 12px;
+  border: 1px solid black;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+
+## Introduction
+An industrial and manufacturing engineering(IME) professor at Cal Poly, San Luis Obispo had an ergonomics experiment's data and wanted to know how the subject, environmental, and task variables affected the participant's time to unscrew a bolt.  Additionally, the professor wanted recommendations on how to optimize the experiment in future trials.
+
+## Process
+
+### Consulting
+The professor emailed Cal Poly San Luis Obispo's consulting program with questions and a data set.  A group and I formulated questions, sent the client a proposed meeting agenda, and met with the professor to clarify her data set and requests.  After the meeting, I cleaned the data and wrote an example analysis a beginning statistics student could follow and provided experiment recommendations in a short memorandum for the professor.
+
+### Data Colection
+The professor gathered students they saw and randomly assigned the students to one of eight treatment groups.  Each student unscrewed a bolt inward or outward, with either their dominant or non-dominant hand, and with or without music as a distraction.  The professor recorded the time each student needed to unscrew the bolt.
+
+### Analysis
+I ran a multiple linear regression model on the log-transformed time variable with confidence intervals for model estimates.  After the initial model, I investigated Tukey HSD pairwise comparisons on the different treatment groups.  
+
+## Outcome
+1) The best condition for a student to unscrew a bolt is when the participant uses his or her dominant hand flexed inward.  
+
+2) Distraction was not a significant effect on performance time.
+
+3) Recommended the professor to have each participant unscrew the bolt in each condition rather than one and randomly sample students if possible.
+
+## Resources
+<a href="pdfs/Final Project Initial Meeting Prep.pdf" class="btn">Meeting Preparation</a>
+
+<a href="pdfs/03_FP_Initial Meeting Agenda.pdf" class="btn">Agenda</a>
+
+<a href="pdfs/Fung_03_FP_PROF.pdf" class="btn">Analysis Process</a>
+
+<a href="pdfs/Fung_03_FP_DE.pdf" class="btn">Memorandum</a>
+
+<a href = "data/STAT466_Spring2023_FP_Data.xlsx" class="btn">Dataset</a>
+
+<a href="data/STAT466 FP Code.txt" download class="btn" role="button">
+  R Script
+</a>
+
+<a href="data/Stat466 Final Project.jmp" class="btn">JMP File</a>
+
+
+
+
+
+
+
+
+

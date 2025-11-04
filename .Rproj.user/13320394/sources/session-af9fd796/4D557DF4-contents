@@ -1,0 +1,71 @@
+---
+title: "Projects"
+---
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: grey;
+  padding: 8px 12px;
+  border: 1px solid grey;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+## Methods of Proof Resources
+September 2021 - March 2023  
+
+The project contains resources such as dictionaries and examples that students could refer to while taking MATH248 at Cal Poly, San Luis Obispo. 
+
+<a href="proof_methods_resources.qmd" class="btn">Project Details</a>
+
+
+## CEC Wastewater Treatment Project
+April 2023 
+
+The project provided analysis for a chemical engineering and construction(CEC) wastewater treatment project through group consultations regarding total ammonia nitrogen(TAN) removal in ponds. 
+
+<a href="wastewater.qmd" class="btn">Project Details</a>
+
+## Family Food Insecurity and Children’s Diet Quality
+May 2023 
+
+The project investigated associations between a family's characteristics and their toddler's feeding practices through group consultations with WIC.
+
+<a href="insecurity.qmd" class="btn">Project Details</a>
+
+## Ergonomics Experiment Recommendations
+June 2023  
+
+The project provided a Cal Poly, San Luis Obispo professor with teaching recommendations and a statistical analysis example through consultations.  
+
+<a href="ergonomics.qmd" class="btn">Project Details</a>
+
+## Dropout Rate and Environment Project
+May 2025  
+
+The project modeled dropout rate on county environment characteristics to observe relationships and recommend city changes that increase school retention.  
+
+<a href="dropout.qmd" class="btn">Project Details</a>
+
+<!--## WallStreetBets Prediction
+May 2025 
+
+The project used scraped data from the WallStreetBets Reddit forum to see how well the users predict the stock market.  
+
+<a href="wallstreetbets.qmd" class="btn">Project Details</a> -->
+
+
+

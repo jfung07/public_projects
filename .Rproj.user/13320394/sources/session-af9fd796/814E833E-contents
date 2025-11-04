@@ -1,0 +1,46 @@
+---
+title: "Methods of Proof Resources"
+---
+
+<style>
+figcaption {
+  margin-top: 0px;
+  color: black;
+  font-size: 25px;
+  text-align: center;
+}
+.btn {
+  background-color: white;
+  color: grey;
+  padding: 8px 12px;
+  border: 1px solid grey;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  color: white;
+  background-color: grey;
+}
+
+</style>
+
+## Introduction
+
+Working as the instructional teaching assistant for the Methods of Proofs class([MATH248](https://content-calpoly-edu.s3.amazonaws.com/math/1/documents/248.pdf)) at Cal Poly, San Luis Obispo, I created resources for the students to ensure understanding and provide easy to follow examples.  To create the resources, I consulted with professors and students to determine the most universal resources for a general methods of proofs course. 
+
+## Dictionary
+The methods of proofs course included many symbols and proof types, so I compiled a "dictionary" for students to use.  The dictionary defines the symbols that students learn during the course with examples.  The dictionary then highlights my proof tips and advice from my methods of proofs professor.  The folowing pages highlight commonly used proof methods with when people usually use them and a skeleton of how to use the proof.   
+<a href="pdfs/Math248_Dictionary.pdf" class="btn">Dictionary</a>
+
+
+## Portforlio
+When I took the MATH248 class at Cal Poly my classmate and I created a portfolio.  Each page started with important axioms, definitions, and theorems from the unit.  We then wrote proofs and what we learned from them for further work.  The pages concluded with reflections from each lesson to take to the next.  Providing the portfolio to other students taking the class showed them lessons and key takeaways that a professor might not include in a lesson.  
+<a href="https://sites.google.com/view/teamicecream/home" class="btn">Portfolio</a>
+
+
+## Worksheets
+Twice a week per quarter, I created a worksheet including important definitions and theorems discussed in the lectures or a practice exam.  During workshop sessions, students and I would collaborate on solutions that I posted for them to reference.  
+<a href="worksheets.qmd" class="btn">Worksheets</a>
+
+
